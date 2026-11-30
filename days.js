@@ -327,7 +327,7 @@ const calendarData = [
       "Our real adventure begins right now!!"
      ],
     gallery: [],
-    voucher: "🎟️ Welcome to Spain date voucher",
+    voucher: "",
     special: true
   }
 ];
