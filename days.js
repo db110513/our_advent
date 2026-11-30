@@ -6,7 +6,7 @@ const calendarData = [
     heroImg: "media/swipe.jpeg",
     video: "",
     paragraphs: [
-      "December is real babeeee!!!",
+      "December is real babeeee ❤️ !!!",
       "With it, comes the countdown to holding you again!!!",
       "Every day from now until December 22, you have a little piece of this and a few small surprises along the way.",
       "I'm already counting down every hour until you're here!!!!!!!!!!!!!!!!!!"
