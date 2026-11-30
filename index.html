@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Our Advent Calendar</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="snowCanvas"></canvas>
+
+<!-- VIEW 1: CALENDAR HOME -->
+<div class="app-shell" id="calendarView">
+  <header>
+    <h1>Our Advent Calendar</h1>
+    <p class="subtitle">December 1 to December 22</p>
+    <div class="countdown-pill" id="countdownPill">Counting down to Dec 22...</div>
+  </header>
+
+  <main class="grid" id="calendarGrid"></main>
+  <section class="finale-row" id="finaleRow"></section>
+
+  <footer class="footer-note">
+    Made with ❤️
+  </footer>
+</div>
+
+<!-- VIEW 2: FULL-SCREEN DAY PAGE -->
+<article class="day-page" id="dayPage" aria-hidden="true">
+  <nav class="day-topbar">
+    <button class="back-btn" id="backBtn" type="button">← Calendar</button>
+    <span class="day-badge" id="dayBadge">December 1</span>
+  </nav>
+
+  <div class="day-container">
+    <header class="day-header">
+      <p class="day-subtitle" id="daySubtitle"></p>
+      <h2 class="day-title" id="dayTitle"></h2>
+    </header>
+
+    <div class="day-story" id="dayStory"></div>
+
+    <div class="media-hero" id="heroImgWrap">
+      <img id="dayHeroImg" src="" alt="Day memory">
+    </div>
+
+    <div class="media-video" id="videoWrap">
+      <video id="dayVideo" controls playsinline preload="metadata"></video>
+    </div>
+
+    <div class="day-gallery" id="dayGallery"></div>
+
+    <div class="scratch-wrapper" id="scratchWrapper">
+      <div class="scratch-stage">
+        <div class="voucher-prize" id="voucherPrize"></div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+      <p class="scratch-hint" id="scratchHint"></p>
+    </div>
+
+    <button class="bottom-back-btn" id="bottomBackBtn" type="button">← Back</button>
+  </div>
+</article>
+
+<div class="toast" id="toast"></div>
+
+<script src="days.js"></script>
+<script>
+  // ==========================================
+  // 1. CHINA STANDARD TIME (UTC+8) HELPERS
+  // ==========================================
+  const CST_OFFSET_MS = 8 * 60 * 60 * 1000;
+  // Set to false so days lock until their matching calendar date in UTC+8
+  const previewMode = false;
+
+  if (previewMode) {
+    localStorage.removeItem('our_advent_opened_v1');
+  }
+  const openedDays = JSON.parse(localStorage.getItem('our_advent_opened_v1') || '[]');
+
+  function getChinaNowParts() {
+    const now = new Date();
+    const cst = new Date(now.getTime() + CST_OFFSET_MS);
+    return {
+      year: cst.getUTCFullYear(),
+      month: cst.getUTCMonth(), // 11 = December
+      date: cst.getUTCDate()
+    };
+  }
+
+  function isDayUnlocked(day) {
+    if (previewMode) return true;
+    const { year, month, date } = getChinaNowParts();
+    if (year > 2026) return true;
+    if (year === 2026 && month === 11) return date >= day;
+    return false;
+  }
+
+  function updateCountdown() {
+    const pill = document.getElementById('countdownPill');
+    const now = new Date();
+    // Dec 22, 2026 07:00:00 Spain time (CET / UTC+1) = 06:00:00 UTC
+    const targetUtcMs = Date.UTC(2026, 11, 22, 6, 0, 0);
+    const diff = targetUtcMs - now.getTime();
+
+    if (diff <= 0) {
+      pill.textContent = "Your plane has landed — welcome to Spain";
+      return;
+    }
+
+    const totalMinutes = Math.floor(diff / 60000);
+    const days = Math.floor(totalMinutes / (60 * 24));
+    const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+    const mins = totalMinutes % 60;
+    pill.textContent = `${days}d ${hours}h ${mins}m until landing`;
+  }
+
+  // ==========================================
+  // 2. RENDER CALENDAR & FULL-SCREEN DAY PAGE
+  // ==========================================
+  function renderGrid() {
+    const grid = document.getElementById('calendarGrid');
+    const finaleRow = document.getElementById('finaleRow');
+    grid.innerHTML = '';
+    finaleRow.innerHTML = '';
+
+    calendarData.forEach(item => {
+      const unlocked = isDayUnlocked(item.day);
+      const opened = unlocked && openedDays.includes(item.day);
+
+      const box = document.createElement('div');
+      box.className = 'box ' + (opened ? 'opened' : (unlocked ? 'unlocked' : 'locked'));
+      if (item.special) box.classList.add('special');
+
+      // Every day has a lock indicator until opened; locked days remain sealed with a locker
+      const lockIcon = opened ? '' : '<span class="lock-icon" aria-hidden="true">🔒</span>';
+      box.innerHTML = `<div class="day-num">${item.day}</div>${lockIcon}`;
+      box.addEventListener('click', () => openDayPage(item, unlocked));
+
+      if (item.day === 22) {
+        finaleRow.appendChild(box);
+      } else {
+        grid.appendChild(box);
+      }
+    });
+  }
+
+  function openDayPage(item, unlocked) {
+    if (!unlocked) {
+      showToast(`Locked — unlocks on December ${item.day}`);
+      return;
+    }
+
+    if (!openedDays.includes(item.day)) {
+      openedDays.push(item.day);
+      localStorage.setItem('our_advent_opened_v1', JSON.stringify(openedDays));
+      renderGrid();
+    }
+
+    document.getElementById('dayBadge').textContent = `December ${item.day}, 2026`;
+    document.getElementById('dayTitle').textContent = item.title;
+
+    const subEl = document.getElementById('daySubtitle');
+    if (item.subtitle) {
+      subEl.textContent = item.subtitle;
+      subEl.style.display = 'block';
+    } else {
+      subEl.style.display = 'none';
+    }
+
+    // Multi-paragraph story
+    const storyEl = document.getElementById('dayStory');
+    storyEl.innerHTML = '';
+    const paras = Array.isArray(item.paragraphs) ? item.paragraphs : (item.text ? [item.text] : []);
+    paras.forEach(pText => {
+      const p = document.createElement('p');
+      p.textContent = pText;
+      storyEl.appendChild(p);
+    });
+
+    // Hero Image
+    const heroWrap = document.getElementById('heroImgWrap');
+    const heroImg = document.getElementById('dayHeroImg');
+    if (item.heroImg) {
+      heroImg.src = item.heroImg;
+      heroWrap.style.display = 'block';
+    } else {
+      heroWrap.style.display = 'none';
+      heroImg.src = '';
+    }
+
+    // Video
+    const videoWrap = document.getElementById('videoWrap');
+    const videoEl = document.getElementById('dayVideo');
+    if (item.video) {
+      videoEl.src = item.video;
+      videoWrap.style.display = 'block';
+    } else {
+      videoEl.pause();
+      videoEl.removeAttribute('src');
+      videoWrap.style.display = 'none';
+    }
+
+    // Extra Photo Gallery
+    const galleryEl = document.getElementById('dayGallery');
+    galleryEl.innerHTML = '';
+    if (Array.isArray(item.gallery) && item.gallery.length > 0) {
+      galleryEl.style.display = 'grid';
+      item.gallery.forEach(src => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `December ${item.day} photo`;
+        img.loading = 'lazy';
+        galleryEl.appendChild(img);
+      });
+    } else {
+      galleryEl.style.display = 'none';
+    }
+
+    // Switch views
+    document.getElementById('calendarView').style.display = 'none';
+    const dayPage = document.getElementById('dayPage');
+    dayPage.classList.add('active');
+    dayPage.setAttribute('aria-hidden', 'false');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    // Scratch Voucher (initialized after dayPage is visible so canvas measures accurately)
+    const scratchWrapper = document.getElementById('scratchWrapper');
+    if (item.voucher) {
+      document.getElementById('voucherPrize').textContent = item.voucher;
+      scratchWrapper.classList.add('active');
+      initScratchFoil();
+    } else {
+      scratchWrapper.classList.remove('active');
+    }
+  }
+
+  function closeDayPage() {
+    const videoEl = document.getElementById('dayVideo');
+    videoEl.pause();
+    const dayPage = document.getElementById('dayPage');
+    dayPage.classList.remove('active');
+    dayPage.setAttribute('aria-hidden', 'true');
+    document.getElementById('calendarView').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  // ==========================================
+  // 3. SCRATCH-OFF VOUCHER FOIL
+  // ==========================================
+  function initScratchFoil() {
+    const canvas = document.getElementById('scratchCanvas');
+    const stage = canvas.parentElement;
+    const hint = document.getElementById('scratchHint');
+    const ctx = canvas.getContext('2d');
+
+    const width = stage.clientWidth || 340;
+    const height = stage.clientHeight || 96;
+    canvas.width = width;
+    canvas.height = height;
+
+    if (hint) {
+      hint.textContent = '';
+    }
+
+    ctx.globalCompositeOperation = 'source-over';
+    const grad = ctx.createLinearGradient(0, 0, width, height);
+    grad.addColorStop(0, '#e6be6a');
+    grad.addColorStop(0.5, '#f7e1a0');
+    grad.addColorStop(1, '#c99b42');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.fillStyle = '#5c3d08';
+    ctx.font = 'bold 14px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('SCRATCH MEEEEEE !!!!!!!', width / 2, height / 2);
+
+    let drawing = false;
+    let clearedRevealed = false;
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function scratchAt(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, 20, 0, Math.PI * 2);
+      ctx.fill();
+      checkClearedPercentage();
+    }
+
+    function checkClearedPercentage() {
+      if (clearedRevealed) return;
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let transparentCount = 0;
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] === 0) transparentCount++;
+      }
+      const ratio = transparentCount / (pixels.length / 4);
+      if (ratio > 0.45) {
+        clearedRevealed = true;
+        canvas.style.transition = 'opacity 0.35s ease';
+        canvas.style.opacity = '0';
+        setTimeout(() => { canvas.style.display = 'none'; }, 350);
+        if (hint) {
+          hint.textContent = 'Voucher unlocked! 🎉';
+        }
+      }
+    }
+
+    canvas.style.display = 'block';
+    canvas.style.opacity = '1';
+
+    canvas.onmousedown = () => { drawing = true; };
+    window.addEventListener('mouseup', () => { drawing = false; });
+    canvas.onmousemove = scratchAt;
+
+    canvas.ontouchstart = (e) => { drawing = true; scratchAt(e); };
+    canvas.ontouchend = () => { drawing = false; };
+    canvas.ontouchmove = scratchAt;
+  }
+
+  // ==========================================
+  // 4. GENTLE FALLING SNOW
+  // ==========================================
+  (function startSnow() {
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      if (flakes.length === 0) {
+        flakes = Array.from({ length: 42 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1.5 + Math.random() * 2.5,
+          speedY: 0.5 + Math.random() * 1.1,
+          driftX: -0.3 + Math.random() * 0.6,
+          alpha: 0.25 + Math.random() * 0.55
+        }));
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      flakes.forEach(f => {
+        ctx.fillStyle = `rgba(255, 248, 240, ${f.alpha})`;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        f.y += f.speedY;
+        f.x += f.driftX;
+
+        if (f.y > canvas.height) {
+          f.y = -6;
+          f.x = Math.random() * canvas.width;
+        }
+        if (f.x > canvas.width) f.x = 0;
+        if (f.x < 0) f.x = canvas.width;
+      });
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    draw();
+  })();
+
+  document.getElementById('backBtn').addEventListener('click', closeDayPage);
+  document.getElementById('bottomBackBtn').addEventListener('click', closeDayPage);
+
+  updateCountdown();
+  setInterval(updateCountdown, 30000);
+  renderGrid();
+</script>
+
+</body>
+</html>
