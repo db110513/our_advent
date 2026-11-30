@@ -111,7 +111,7 @@ const calendarData = [
     video: "",
     paragraphs: [
       "Just grateful for what he have achieved so far despite being far away.",
-      "I LOVE YOU SO MUCH BABE BABEEEEEEEEE !!!!!!!",
+      "I LOVE YOU SO MUCH BABE BABEEEEEEEEE ❤️ !!!!!!!",
     ],
     gallery: [],
     voucher: ""
@@ -144,7 +144,7 @@ const calendarData = [
     paragraphs: [
       "I'D SAY NOTHING COULD BE SUM IT UP AS EASILY WITH A PIC AS THAT DAY WITH THIS ONE !!!!",
       "Finally had the time to ourselves to express our feelings freely, it was a 10 !!",
-      "I LOVE YOU SO MUCH MY CUTIE LITTLE BABEEEEEEEEE !!!!!!!",
+      "I LOVE YOU SO MUCH MY CUTIE LITTLE BABEEEEEEEEE ❤️ !!!!!!!",
     ],
     gallery: [],
     voucher: ""
@@ -262,7 +262,7 @@ const calendarData = [
     heroImg: "media/museum.jpeg",
     video: "",
     paragraphs: [
-      "Just four days stand between now and huging you AGAIN !!",
+      "Just four days stand between now and huging you AGAIN ❤️ !!",
       "No more screen between us very soon.",
       "No more time difference !!",
       "No more distance !!!!",
