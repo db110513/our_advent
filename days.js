@@ -133,7 +133,7 @@ const calendarData = [
       "I SWARE I'D GO WITH MY EYES CLOSED NOW !!!!1",
     ],
     gallery: [],
-    voucher: "🎟️  Back & feet massage"
+    voucher: "🎟️ Back & feet massage"
   },
   {
     day: 10,
@@ -268,7 +268,7 @@ const calendarData = [
       "No more distance !!!!",
       "Hang in there babeeeee, 4 more nights !!"],
     gallery: [],
-    voucher: ""
+    voucher: "🎟️ Dinner out !!!!"
   },
   {
     day: 19,
