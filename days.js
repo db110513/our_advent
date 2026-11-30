@@ -63,7 +63,7 @@ const calendarData = [
     heroImg: "media/hz.jpeg",
     video: "",
     paragraphs: [
-      "Happy Saturday babeee !!",
+      "Happy Saturday babeee ❤️ !!",
       "Movies movies movies !!",
       "Even from thousands of kilometers away, I still want to spoil you a little today...",
       "Whenever you feel like grabbing something sweet or cozy in Nanjing, consider it taken care of.",
@@ -182,7 +182,7 @@ const calendarData = [
   },
   {
     day: 13,
-    title: "SINGLE DIGITS BABEEEEEEEEE !!!!",
+    title: "SINGLE DIGITS BABEEEEEEEEE ❤️ !!!!",
     subtitle: "",
     heroImg: "media/sharing.jpeg",
     video: "",
@@ -206,7 +206,8 @@ const calendarData = [
       "Means only 8 days left until landing !!!!!!!",
       "At this point it barely even feels like waiting anymore !!!!!!!!!1",
       "Next week you'll actually be on your way here !!!",
-      "Get ready because we're almost at the finish line 1!!" ],
+      "Get ready because we're almost at the finish line 1 !!" ,
+    ],
     gallery: [],
     voucher: ""
   },
@@ -220,7 +221,7 @@ const calendarData = [
       "Seven days left... 00000000 1 WEEK !!",
       "This time next week, your flight will already be on the way to MEEEE !!!!!",
       "Everything is getting so real now beauty !!",
-      "CAN'T WAIT TO SEE YOU && HOLD YOU AGAIN !!!!!!!",
+      "CAN'T WAIT TO SEE YOU && HOLD YOU AGAIN ❤️ !!!!!!!",
       "Always look beauty because you are, but in this pic is irresistible !!!!!!!!!",
     ],
     gallery: [],
@@ -279,7 +280,7 @@ const calendarData = [
       "Everything is getting ready for your arrival !!",
       "Finishing touches on this end...",
       "REAL FINAL countdown mode on yours !!!!",
-      "Three more days until I finally get to see my 女超人 !!"],
+      "Three more days until I finally get to see my 女超人 ❤️ !!"],
     gallery: [],
     voucher: ""
   },
@@ -296,14 +297,14 @@ const calendarData = [
       "It was our separation but I was so happy to have been there with you and to test that everything was REAL !!",
       "Everything was too good to be true so it just felt like a dream !!!!",
       "Of coourse that experience made me believe in us and it empowered me to keep going !!",
-      "I LOVE YOU SO MUCH BABE BABEEEEEEEEE !!!!!!!"
+      "I LOVE YOU SO MUCH BABE BABEEEEEEEEE ❤️ !!!!!!!"
     ],
     gallery: [],
     voucher: ""
   },
   {
     day: 21,
-    title: "TOMORROW IS THE DAY",
+    title: "TOMORROW IS THE DAY ❤️ ",
     subtitle: "",
     heroImg: "media/arctriomf.jpg",
     video: "",
