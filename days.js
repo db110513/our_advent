@@ -248,7 +248,8 @@ const calendarData = [
     video: "",
     paragraphs: [
       "Only 5 days left until you fly !!",
-      "00000000000000000 please please please don't forget your head !!!!",
+      "000000000 please please please don't forget your head !!!!",
+      "000000000000000 TOMORROW LAST WORKING DAY !!!!!!!!!",
       "Passport, charger, warm jacket, don't need lots of underware... :P !!",
       "Looking forward to doing funny things wuth you !!!"],
     gallery: [],
@@ -263,9 +264,8 @@ const calendarData = [
     paragraphs: [
       "Just four days stand between now and huging you AGAIN ❤️ !!",
       "No more screen between us very soon.",
-      "No more time difference !!",
-      "No more distance !!!!",
-      "Hang in there babeeeee, 4 more nights !!"],
+      "HAVE A SAVE TRIP TO 上海 !!!!!"
+    ],
     gallery: [],
     voucher: "🎟️ Dinner out !!!!"
   },
