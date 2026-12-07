@@ -111,6 +111,8 @@ const calendarData = [
     video: "",
     paragraphs: [
       "Just grateful for what he have achieved so far despite being far away.",
+      "As I've already said previously, I've always liked long distance relationships BUT not with such a big distance...",
+      "But tbh, we've been doing a great job during these months !!!!!",
       "I LOVE YOU SO MUCH BABE BABEEEEEEEEE ❤️ !!!!!!!",
     ],
     gallery: [],
@@ -171,10 +173,8 @@ const calendarData = [
     heroImg: "media/pedrera.jpg",
     video: "",
     paragraphs: [
-      "The countdown is officially FLYING !!!",
-      "Only ten days left until you board that flight to Spain !!",
-      "We finally enter single digits tomorrow.",
-      "Every day from here on out is pure countdown excitement !!!",
+      "大家好 !!!",
+      "Enjoy your last weekend withc your friends of  2026 !!",
       "Can't wait to have you right here with me 亲爱的 !!!!"
     ],
     gallery: [],
@@ -229,21 +229,20 @@ const calendarData = [
   },
   {
     day: 16,
-    title: "SUITCASE TIME",
+    title: "GETTING CLOSER...",
     subtitle: "",
     heroImg: "media/holding.jpeg",
     video: "",
     paragraphs: [
       "6 days left... ",
-      "Time to start thinking about your suitcase !!!!",
-      "Leave a little extra room for snacks and adventures here PLEASE !!!!",
+      "Enjoy your last days at your office !!!!",
     ],
     gallery: [],
     voucher: "🎟️ Ice cream date !!"
   },
   {
     day: 17,
-    title: "Almost Packed",
+    title: "READY?!",
     subtitle: "",
     heroImg: "media/funny.jpeg",
     video: "",
