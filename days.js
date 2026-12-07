@@ -1,7 +1,7 @@
 const calendarData = [
   {
     day: 1,
-    title: "The Countdown Begins!!!!!!",
+    title: "The Countdown Begins !!!!!!",
     subtitle: "",
     heroImg: "media/swipe.jpeg",
     video: "",
